@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.railreserve-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  color: #172554;
+  background:
+    radial-gradient(ellipse at 50% 75%, rgb(219 234 254 / 65%), transparent 55%),
+    #f8fafc;
+  animation: railreserve-intro-fade 400ms ease 2s forwards;
+}
+
+.railreserve-intro-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 16px;
+  color: white;
+  background: #1d4ed8;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.railreserve-intro-copy {
+  position: absolute;
+  top: 32%;
+  width: 100%;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+  animation: railreserve-copy-rise 700ms ease-out both;
+}
+
+.railreserve-intro-copy h1 {
+  margin: 0;
+  color: #172554;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.railreserve-track {
+  position: absolute;
+  right: 0;
+  bottom: 11vh;
+  left: 0;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 24px,
+    rgb(191 219 254 / 75%) 24px 48px,
+    transparent 48px 72px
+  );
+  border-top: 2px solid rgb(219 234 254 / 85%);
+}
+
+.railreserve-train {
+  position: absolute;
+  bottom: calc(11vh - 4px);
+  left: 0;
+  width: min(800px, 100vw);
+  overflow: visible;
+  animation: railreserve-train-run 2.2s cubic-bezier(0.35, 0.05, 0.65, 1) both;
+}
+
+.railreserve-coach > rect {
+  fill: #f8fafc;
+  stroke: #bfdbfe;
+  stroke-width: 2;
+}
+
+.railreserve-coach-roof {
+  fill: #dbeafe;
+}
+
+.railreserve-window {
+  fill: #1e3a8a;
+}
+
+.railreserve-coach text,
+.railreserve-locomotive text {
+  fill: #1e3a8a;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.railreserve-coach-stripe {
+  fill: #2563eb;
+}
+
+.railreserve-coupler {
+  fill: #64748b;
+}
+
+.railreserve-locomotive > path:first-child {
+  fill: #1d4ed8;
+}
+
+.railreserve-engine-nose {
+  fill: #1e40af;
+}
+
+.railreserve-engine-cabin {
+  fill: #2563eb;
+}
+
+.railreserve-engine-window {
+  fill: #dbeafe;
+}
+
+.railreserve-engine-stripe {
+  fill: #f8fafc;
+}
+
+.railreserve-locomotive text {
+  fill: white;
+  font-size: 10px;
+}
+
+.railreserve-headlight {
+  fill: #fde68a;
+}
+
+.railreserve-wheel circle:first-child {
+  fill: #0f172a;
+  stroke: #cbd5e1;
+  stroke-width: 3;
+}
+
+.railreserve-wheel circle:last-child {
+  fill: #cbd5e1;
+}
+
+.railreserve-intro-skip {
+  position: absolute;
+  right: clamp(24px, 7vw, 96px);
+  bottom: 28px;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 9px 16px;
+  color: #1e3a8a;
+  background: white;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.railreserve-intro-skip:hover {
+  background: #eff6ff;
+}
+
+@keyframes railreserve-train-run {
+  from {
+    transform: translateX(-105%);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+@keyframes railreserve-copy-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes railreserve-intro-fade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .railreserve-intro {
+    animation: none;
+  }
+
+  .railreserve-intro-copy,
+  .railreserve-train {
+    animation: none;
+  }
+}
